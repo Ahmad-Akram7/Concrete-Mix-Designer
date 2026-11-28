@@ -50,3 +50,37 @@ test("rejects invalid or physically impossible inputs", () => {
     coarseMoisture: 30, coarseAbsorption: 0,
   }), RangeError);
 });
+
+test("reports excess aggregate free water instead of discarding the correction", () => {
+  const result = calculateMoistureCorrection({
+    fineSSDMass: 767,
+    coarseSSDMass: 1024,
+    designWater: 100,
+    batchVolume: 2,
+    fineMoisture: 12,
+    fineAbsorption: 1,
+    coarseMoisture: 8,
+    coarseAbsorption: 0.5,
+  });
+
+  assert.ok(result.netWaterToAdd < 0);
+  assert.equal(result.waterToAdd, 0);
+  assert.ok(result.excessFreeWater > 0);
+  assert.ok(Math.abs(result.totalFreeWater - result.designWater - result.excessFreeWater) < 1e-9);
+});
+
+test("below-SSD aggregates increase the required added water", () => {
+  const result = calculateMoistureCorrection({
+    fineSSDMass: 767,
+    coarseSSDMass: 1024,
+    designWater: 205,
+    batchVolume: 1,
+    fineMoisture: 0,
+    fineAbsorption: 1,
+    coarseMoisture: 0,
+    coarseAbsorption: 0.5,
+  });
+
+  assert.ok(result.totalFreeWater < 0);
+  assert.ok(result.waterToAdd > result.designWater);
+});

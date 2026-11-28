@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { calculateMoistureCorrection } from "./siteCalculations.js";
 
 const STORAGE_KEY = "concrete-mix-designer-qc-v1";
 const emptyRecord = () => ({
@@ -53,34 +54,31 @@ export default function SiteTools({ results }) {
 
   const moisture = useMemo(() => {
     if (!results) return null;
-    const fm = Number(fineMoisture) / 100;
-    const fa = Number(fineAbsorption) / 100;
-    const cm = Number(coarseMoisture) / 100;
-    const ca = Number(coarseAbsorption) / 100;
-    const volume = Number(batchVolume);
     const raw = [fineMoisture, fineAbsorption, coarseMoisture, coarseAbsorption, batchVolume];
-    const valid = raw.every((value) => String(value).trim() !== "") &&
-      [fm, fa, cm, ca, volume].every(Number.isFinite) &&
-      [fm, fa, cm, ca].every((v) => v >= 0 && v <= 0.3) &&
-      volume > 0 && volume <= 1000;
-    if (!valid) return { valid: false };
-
-    // SSD design masses are converted using moisture and absorption on an oven-dry mass basis.
-    const fineOD = results.fineAggMass / (1 + fa);
-    const coarseOD = results.coarseAggMass / (1 + ca);
-    const fineFreeWater = fineOD * (fm - fa);
-    const coarseFreeWater = coarseOD * (cm - ca);
-    const addedWater = results.waterContent - fineFreeWater - coarseFreeWater;
-    return {
-      valid: addedWater >= 0,
-      fineWet: fineOD * (1 + fm) * volume,
-      coarseWet: coarseOD * (1 + cm) * volume,
-      cement: results.cementContent * volume,
-      addedWater: addedWater * volume,
-      freeWater: (fineFreeWater + coarseFreeWater) * volume,
-      designWater: results.waterContent * volume,
-      volume,
-    };
+    if (raw.some((value) => String(value).trim() === "")) return { valid: false };
+    try {
+      const correction = calculateMoistureCorrection({
+        fineSSDMass: results.fineAggMass,
+        coarseSSDMass: results.coarseAggMass,
+        designWater: results.waterContent,
+        batchVolume: Number(batchVolume),
+        fineMoisture: Number(fineMoisture),
+        fineAbsorption: Number(fineAbsorption),
+        coarseMoisture: Number(coarseMoisture),
+        coarseAbsorption: Number(coarseAbsorption),
+      });
+      return {
+        valid: true,
+        fineWet: correction.fineWetMass,
+        coarseWet: correction.coarseWetMass,
+        cement: results.cementContent * correction.batchVolume,
+        addedWater: correction.waterToAdd,
+        freeWater: correction.totalFreeWater,
+        designWater: correction.designWater,
+      };
+    } catch {
+      return { valid: false };
+    }
   }, [results, batchVolume, fineMoisture, fineAbsorption, coarseMoisture, coarseAbsorption]);
 
   const limit = maxWcm.trim() === "" ? null : Number(maxWcm);

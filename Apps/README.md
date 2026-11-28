@@ -4,6 +4,10 @@ A browser-based concrete proportioning demonstrator with preliminary mix estimat
 
 > **Engineering status:** This application is an educational and preliminary estimation tool. Its current embedded lookup dataset is simplified and incomplete. It is **not a complete implementation of ACI PRC-211.1-22**, does not establish code compliance, and must not be used as an approved production mix design. Validate proportions with actual project materials, trial batches, and the governing project specification.
 
+## Live application
+
+[Open the Concrete Mix Designer](https://ahmad-akram7.github.io/Concrete-Mix-Designer/)
+
 ## Current capabilities
 
 ### Preliminary mix estimate
@@ -17,6 +21,7 @@ A browser-based concrete proportioning demonstrator with preliminary mix estimat
 - Fine and coarse aggregate moisture and absorption inputs
 - SSD-to-wet aggregate mass conversion
 - Free-water contribution and corrected water-to-add quantity
+- Explicit warning when aggregate free water exceeds the design water allowance; the app reports zero water addition and the excess separately
 - Print-friendly output that can be saved as PDF through the browser
 
 ### Trial-batch and site QC log
@@ -36,11 +41,11 @@ The current preliminary proportioning engine retains a small illustrative lookup
 - The strength-to-ratio dataset contains only three strength points (25, 35, and 45 MPa).
 - The mixing-water lookup is reduced to two slump categories and three aggregate sizes.
 - The coarse-aggregate fraction lookup is limited to aggregate sizes 10, 20, and 40 mm and sand fineness modulus 2.4–2.8.
-- Values outside the supported strength, aggregate-size, and fineness-modulus ranges are blocked rather than silently clamped.
+- Values outside the supported strength, aggregate-size, slump and fineness-modulus ranges are blocked rather than silently clamped.
 - The current engine does not fully proportion supplementary cementitious materials, chemical admixtures, blended binders, or aggregate gradation combinations.
 - Exposure classes, chloride limits, sulfate exposure, freeze-thaw requirements, alkali-silica reaction, shrinkage, heat of hydration, and other project durability criteria are not automatically evaluated.
 - The manual maximum w/cm check is only a comparison against a value entered by the user. It is not an exposure-class compliance engine.
-- The moisture correction assumes that design aggregate masses are in saturated-surface-dry (SSD) condition and that total moisture and absorption are both expressed as percentages of oven-dry aggregate mass.
+- The moisture correction assumes that design aggregate masses are in saturated-surface-dry (SSD) condition and that total moisture and absorption are both expressed as percentages of oven-dry aggregate mass. If free water exceeds the design mixing-water allowance, the app reports the excess and sets added water to zero; the stockpile must be conditioned or the mix reviewed before batching.
 - The QC log stores observations. It does not decide acceptance, calculate statistical strength compliance, or approve a mix for production.
 - QC records are stored in the current browser's local storage. They are not synchronized to a server; export CSV backups regularly.
 

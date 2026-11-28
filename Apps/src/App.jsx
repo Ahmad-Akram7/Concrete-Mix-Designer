@@ -97,40 +97,40 @@ export default function ConcreteMixDesigner() {
         .eyebrow{font:11px 'DM Mono',monospace;letter-spacing:0;text-transform:none;color:#174f78;margin-bottom:12px}
         h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:0;color:#222821}
         .intro-copy{max-width:540px;color:#52616d;font-size:13px;line-height:1.7;margin:12px 0 0}
-        .method-tag{white-space:nowrap;border:1px solid #d7dbd1;border-radius:6px;padding:9px 12px;color:#5b695b;font:10px 'DM Mono',monospace}
+        .method-tag{white-space:nowrap;border:1px solid #d8e0e5;border-radius:6px;padding:9px 12px;color:#5b695b;font:11px 'DM Mono',monospace}
         .scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
         .scenario{min-height:76px;text-align:left;padding:14px 16px;border:1px solid #d8e0e5;border-radius:8px;background:#ffffff;color:#17232d;cursor:pointer;transition:border-color .15s,background .15s}
         .scenario:hover{border-color:#174f78}.scenario.active{border-color:#174f78;background:#eaf0f4}
-        .scenario-title{font-size:12px;font-weight:700}.scenario-desc{font-size:10px;color:#667784;margin-top:5px}
+        .scenario-title{font-size:12px;font-weight:700}.scenario-desc{font-size:11px;color:#667784;margin-top:5px}
         .workspace{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:18px;align-items:start}
         .panel{border:1px solid #d8e0e5;border-radius:10px;background:#ffffff;overflow:hidden}
         .panel-head{padding:18px 20px;border-bottom:1px solid #d8e0e5;display:flex;justify-content:space-between;align-items:center}
-        .panel-head h2{font-size:13px;font-weight:700;margin:0}.panel-kicker{font:10px 'DM Mono',monospace;color:#667784}
+        .panel-head h2{font-size:13px;font-weight:700;margin:0}.panel-kicker{font:11px 'DM Mono',monospace;color:#667784}
         .input-body{padding:18px 20px 20px}.section-title{display:flex;align-items:center;gap:9px;margin:2px 0 15px}
-        .section-title>span{font:10px 'DM Mono',monospace;color:#174f78}.section-title h2{font-size:11px;font-weight:800;margin:0}
+        .section-title>span{font:11px 'DM Mono',monospace;color:#174f78}.section-title h2{font-size:11px;font-weight:800;margin:0}
         .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px}.field{display:block;min-width:0}
-        .field-label{display:flex;justify-content:space-between;gap:6px;min-height:28px;font-size:10px;line-height:1.4;color:#52616d;font-weight:600}
+        .field-label{display:flex;justify-content:space-between;gap:6px;min-height:28px;font-size:11px;line-height:1.4;color:#52616d;font-weight:600}
         .field-unit{font:11px 'DM Mono',monospace;color:#667784;white-space:nowrap}
-        .field input{width:100%;height:38px;border:1px solid #d9dcd3;border-radius:6px;background:#fff;padding:0 10px;color:#252b25;font:12px 'DM Mono',monospace;outline:none}
+        .field input,.field select{width:100%;height:38px;border:1px solid #d9dcd3;border-radius:6px;background:#fff;padding:0 10px;color:#252b25;font:12px 'DM Mono',monospace;outline:none}
         .field input:focus{border-color:#174f78;box-shadow:0 0 0 3px #174f781a}
-        .input-divider{height:1px;background:#e6ebef;margin:21px 0 18px}
+        .input-hint{margin:10px 0 0;color:#52616d;font-size:11px;line-height:1.5}.input-divider{height:1px;background:#e6ebef;margin:21px 0 18px}
         .toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0;background:none;border:0;color:#31382f;cursor:pointer;text-align:left}
-        .toggle span{font-size:11px;font-weight:700}.toggle small{font:10px 'DM Mono',monospace;color:#667784}
+        .toggle span{font-size:11px;font-weight:700}.toggle small{font:11px 'DM Mono',monospace;color:#667784}
         .material-fields{margin-top:17px}
-        .reference-note{margin-top:20px;padding:12px 13px;border-radius:6px;background:#eaf0f4;color:#747c70;font-size:10px;line-height:1.65}
-        .reference-note strong{display:block;color:#174f78;font-size:10px;margin-bottom:4px}
+        .reference-note{margin-top:20px;padding:12px 13px;border-radius:6px;background:#eaf0f4;color:#52616d;font-size:11px;line-height:1.65}
+        .reference-note strong{display:block;color:#174f78;font-size:11px;margin-bottom:4px}
         .results{display:grid;gap:18px}
         .result-panel{padding:20px}
         .result-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:17px}
-        .result-heading h2{font-size:13px;margin:0;font-weight:700}.result-heading p{margin:4px 0 0;font-size:10px;color:#667784}
-        .unit-label{font:10px 'DM Mono',monospace;color:#858b80}
+        .result-heading h2{font-size:13px;margin:0;font-weight:700}.result-heading p{margin:4px 0 0;font-size:11px;color:#667784}
+        .unit-label{font:11px 'DM Mono',monospace;color:#667784}
         .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:18px}
         .metric{padding:13px 14px;background:#eaf0f4;border-radius:7px;min-width:0}
         .metric.primary{background:#eaf0f4;border:1px solid #d4e0e8}
         .metric-label{font-size:11px;color:#778074;font-weight:700;line-height:1.4;min-height:25px}
         .metric-value{font:20px 'DM Mono',monospace;letter-spacing:-.06em;color:#2f382f;margin-top:5px;white-space:nowrap}
-        .metric-unit{font-size:9px;color:#858b80;margin-top:3px}
-        .mix-table{width:100%;border-collapse:collapse}.mix-table th{text-align:left;padding:9px 10px;border-bottom:1px solid #e6ebef;color:#8a9086;font:9px 'DM Mono',monospace;font-weight:400}
+        .metric-unit{font-size:11px;color:#667784;margin-top:3px}
+        .mix-table{width:100%;border-collapse:collapse}.mix-table th{text-align:left;padding:9px 10px;border-bottom:1px solid #e6ebef;color:#667784;font:11px 'DM Mono',monospace;font-weight:400}
         .mix-table th:not(:first-child),.mix-table td:not(:first-child){text-align:right}
         .mix-table td{padding:11px 10px;border-bottom:1px solid #e6ebef;font-size:11px;color:#4d554b}
         .mix-table tr:last-child td{border-bottom:0}.mix-table td:not(:first-child){font:11px 'DM Mono',monospace;color:#30382f}
@@ -138,23 +138,23 @@ export default function ConcreteMixDesigner() {
         .volume-wrap{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:24px;align-items:center}
         .stacked-bar{height:16px;display:flex;overflow:hidden;border-radius:4px;background:#eceee8}
         .stacked-bar span{height:100%;min-width:1px}.volume-legend{display:grid;gap:9px;margin-top:17px}
-        .legend-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:10px;color:#697166}
-        .legend-dot{width:7px;height:7px;border-radius:2px}.legend-value{font:10px 'DM Mono',monospace;color:#414940}
+        .legend-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:11px;color:#52616d}
+        .legend-dot{width:7px;height:7px;border-radius:2px}.legend-value{font:11px 'DM Mono',monospace;color:#17232d}
         .volume-total{text-align:center;border-left:1px solid #e6ebef;padding-left:18px}.volume-total strong{display:block;font:25px 'DM Mono',monospace;letter-spacing:-.06em;color:#17232d}
-        .volume-total span{font-size:9px;color:#858b80}
+        .volume-total span{font-size:11px;color:#667784}
         .warning{padding:12px 14px;background:#fff2ed;border:1px solid #edc6b6;border-radius:7px;color:#7c3c27;font-size:12px;line-height:1.6}
         .site-tools{display:grid;gap:16px;margin-top:18px}
         .site-panel{padding:20px}
         .site-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-        .site-field{display:block;min-width:0}.site-field>span{display:flex;justify-content:space-between;gap:5px;min-height:28px;font-size:10px;line-height:1.4;color:#52616d;font-weight:600}
-        .site-field small{font:9px 'DM Mono',monospace;color:#667784}.site-field input,.qc-form input,.qc-form textarea{width:100%;height:38px;border:1px solid #d9dcd3;border-radius:6px;background:#fff;padding:0 10px;color:#252b25;font:12px 'DM Mono',monospace;outline:none;min-width:0}
+        .site-field{display:block;min-width:0}.site-field>span{display:flex;justify-content:space-between;gap:5px;min-height:28px;font-size:11px;line-height:1.4;color:#52616d;font-weight:600}
+        .site-field small{font:11px 'DM Mono',monospace;color:#667784}.site-field input,.qc-form input,.qc-form textarea{width:100%;height:38px;border:1px solid #d9dcd3;border-radius:6px;background:#fff;padding:0 10px;color:#252b25;font:12px 'DM Mono',monospace;outline:none;min-width:0}
         .site-field input:focus,.qc-form input:focus,.qc-form textarea:focus{border-color:#174f78;box-shadow:0 0 0 3px #174f781a}
         .site-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}.site-result{padding:12px;background:#eaf0f4;border-radius:7px;min-width:0}
-        .site-result span{display:block;font-size:9px;color:#778074}.site-result strong{display:block;font:16px 'DM Mono',monospace;color:#17232d;margin-top:6px}.site-note{margin-top:14px;padding:11px 13px;background:#eaf0f4;border-radius:6px;color:#687264;font-size:10px;line-height:1.6}
+        .site-result span{display:block;font-size:11px;color:#778074}.site-result strong{display:block;font:16px 'DM Mono',monospace;color:#17232d;margin-top:6px}.site-note{margin-top:14px;padding:11px 13px;background:#eaf0f4;border-radius:6px;color:#687264;font-size:11px;line-height:1.6}
         .site-ok{margin-top:14px;padding:12px 14px;background:#eaf0f4;border:1px solid #d4e0e8;border-radius:7px;color:#174f78;font-size:11px;line-height:1.6}
-        .site-button{border:1px solid #cfd5ca;background:#ffffff;color:#394438;border-radius:6px;padding:9px 12px;font-size:10px;font-weight:700;cursor:pointer}.site-button:disabled{opacity:.45;cursor:not-allowed}
-        .qc-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.qc-form label{display:block;font-size:10px;color:#52616d;font-weight:600}.qc-form input{display:block;margin-top:6px}.qc-form textarea{display:block;height:70px;padding:10px;margin-top:6px;resize:vertical;font-family:Manrope,sans-serif}.qc-wide{grid-column:span 2}.qc-table-wrap{overflow-x:auto;margin-top:16px}.qc-table{min-width:650px}.qc-delete{border:0;background:transparent;color:#8b5c4d;cursor:pointer;font-size:10px}
-        .footnote{padding:16px 2px 0;color:#667784;font-size:9px;line-height:1.6;display:flex;justify-content:space-between;gap:16px}
+        .site-button{border:1px solid #d8e0e5;background:#ffffff;color:#17232d;border-radius:6px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}.site-button:disabled{opacity:.45;cursor:not-allowed}
+        .qc-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.qc-form label{display:block;font-size:11px;color:#52616d;font-weight:600}.qc-form input{display:block;margin-top:6px}.qc-form textarea{display:block;height:70px;padding:10px;margin-top:6px;resize:vertical;font-family:Manrope,sans-serif}.qc-wide{grid-column:span 2}.qc-table-wrap{overflow-x:auto;margin-top:16px}.qc-table{min-width:650px}.qc-delete{border:0;background:transparent;color:#8a402d;cursor:pointer;font-size:11px}
+        .footnote{padding:16px 2px 0;color:#667784;font-size:11px;line-height:1.6;display:flex;justify-content:space-between;gap:16px}
         .footnote a{color:#6e7d6b;text-decoration:none}
         @media(max-width:900px){.site-grid,.site-results,.qc-form{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.input-body{padding-bottom:18px}.field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:600px){.topbar{padding:12px 16px;gap:12px}.brand-sub{font-size:11px}.top-panel{min-width:0}.site-panel{padding:15px}.site-grid,.site-results,.qc-form{grid-template-columns:1fr 1fr}.qc-wide{grid-column:span 2}.topbar{height:60px}.top-meta{display:none}.page{padding-top:25px}.intro{display:block}.method-tag{display:inline-block;margin-top:15px}.scenario-grid{grid-template-columns:1fr;gap:7px}.scenario{min-height:62px}.field-grid{grid-template-columns:1fr 1fr}.result-panel{padding:15px}.metric-value{font-size:18px}.volume-wrap{grid-template-columns:1fr}.volume-total{border-left:0;border-top:1px solid #e6ebef;padding:13px 0 0}.footnote{display:block}.footnote span{display:block;margin-top:5px}}
@@ -193,12 +193,12 @@ export default function ConcreteMixDesigner() {
             <div className="input-body">
               <SectionTitle number="01">Design requirements</SectionTitle>
               <div className="field-grid">
-                <Field label="Lookup strength" unit="MPa" value={params.targetStrength} min={15} max={60} step={1} onChange={set("targetStrength")} />
+                <Field label="Lookup strength" unit="MPa" value={params.targetStrength} min={25} max={45} step={1} onChange={set("targetStrength")} />
                 <Field label="Slump" unit="mm" value={params.slump} min={25} max={100} step={5} onChange={set("slump")} />
-                <Field label="Max aggregate size" unit="mm" value={params.maxAggSize} min={10} max={40} step={10} onChange={set("maxAggSize")} />
+                <label className="field"><span className="field-label">Max aggregate size<span className="field-unit">mm</span></span><select value={params.maxAggSize} onChange={(e) => set("maxAggSize")(Number(e.target.value))}><option value="10">10</option><option value="20">20</option><option value="40">40</option></select></label>
                 <Field label="Sand fineness modulus" unit="FM" value={params.fmSand} min={2.2} max={3.2} step={0.05} onChange={set("fmSand")} />
               </div>
-              <div className="input-divider"/>
+              <p className="input-hint">Supported slump ranges: 25–50 mm and 75–100 mm. The lookup is limited to 25–45 MPa and aggregate sizes of 10, 20 or 40 mm.</p><div className="input-divider"/>
               <button className="toggle" type="button" onClick={() => setShowMaterials((value) => !value)} aria-expanded={showMaterials}>
                 <span>Material properties</span><small>{showMaterials ? "HIDE −" : "SHOW +"}</small>
               </button>

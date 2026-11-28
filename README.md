@@ -2,13 +2,15 @@
 
 A React-based concrete proportioning demonstrator with site batching corrections and a browser-local quality-control log.
 
-**Active application:** [Apps/](Apps/)  
+**Live application:** [Open Concrete Mix Designer](https://ahmad-akram7.github.io/Concrete-Mix-Designer/)  
+**Source:** [Apps/](Apps/)  
 **Application documentation:** [Apps/README.md](Apps/README.md)
 
 ## What it currently does
 
 - Produces a preliminary absolute-volume estimate from a small, simplified lookup dataset.
 - Scales constituent quantities for a selected batch volume.
+- Reports aggregate free-water excess separately when moisture correction leaves no feasible water addition.
 - Corrects SSD aggregate masses for measured stockpile moisture and absorption.
 - Compares the preliminary water/cementitious ratio against a maximum value entered from the project specification.
 - Records slump, temperature, fresh density, and 7-day / 28-day strength observations.

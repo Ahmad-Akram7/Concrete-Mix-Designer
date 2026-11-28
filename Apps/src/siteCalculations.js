@@ -27,11 +27,9 @@ export function calculateMoistureCorrection({
   const coarseOD = coarseSSDMass / (1 + ca);
   const fineFreeWater = fineOD * (fm - fa);
   const coarseFreeWater = coarseOD * (cm - ca);
-  const waterToAdd = designWater - fineFreeWater - coarseFreeWater;
-
-  if (waterToAdd < 0) {
-    throw new RangeError("Aggregate free water exceeds the design mixing water. Drain or condition the stockpiles and reassess the batch.");
-  }
+  const totalFreeWater = (fineFreeWater + coarseFreeWater) * batchVolume;
+  const designWaterForBatch = designWater * batchVolume;
+  const netWaterToAdd = designWaterForBatch - totalFreeWater;
 
   return {
     fineWetMass: fineOD * (1 + fm) * batchVolume,
@@ -40,9 +38,11 @@ export function calculateMoistureCorrection({
     coarseOvenDryMass: coarseOD * batchVolume,
     fineFreeWater: fineFreeWater * batchVolume,
     coarseFreeWater: coarseFreeWater * batchVolume,
-    totalFreeWater: (fineFreeWater + coarseFreeWater) * batchVolume,
-    designWater: designWater * batchVolume,
-    waterToAdd: waterToAdd * batchVolume,
+    totalFreeWater,
+    designWater: designWaterForBatch,
+    netWaterToAdd,
+    waterToAdd: Math.max(0, netWaterToAdd),
+    excessFreeWater: Math.max(0, -netWaterToAdd),
     batchVolume,
   };
 }

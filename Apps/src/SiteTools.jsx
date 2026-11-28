@@ -4,7 +4,7 @@ import { calculateMoistureCorrection } from "./siteCalculations.js";
 const STORAGE_KEY = "concrete-mix-designer-qc-v1";
 const emptyRecord = () => ({
   batchId: "",
-  testDate: new Date().toISOString().slice(0, 10),
+  testDate: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
   slump: "",
   temperature: "",
   density: "",

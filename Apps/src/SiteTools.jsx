@@ -126,7 +126,7 @@ export default function SiteTools({ results }) {
           <div className="site-result"><span>Wet fine aggregate</span><strong>{fmt(moisture.fineWet)} kg</strong></div>
           <div className="site-result"><span>Wet coarse aggregate</span><strong>{fmt(moisture.coarseWet)} kg</strong></div>
           <div className="site-result"><span>Cement</span><strong>{fmt(moisture.cement)} kg</strong></div>
-          <div className="site-result"><span>{moisture.excessFreeWater > 0 ? "Water to add" : "Water to add"}</span><strong>{fmt(moisture.addedWater)} kg</strong></div>
+          <div className="site-result"><span>Water to add</span><strong>{fmt(moisture.addedWater)} kg</strong></div>
         </div>
         {moisture.excessFreeWater > 0 ? <div className="warning">The aggregates contribute {fmt(moisture.excessFreeWater)} kg more free water than the design mixing-water allowance. The calculated water addition is zero. Do not batch from this result until the stockpiles are conditioned or the mix is reviewed.</div> : <div className="site-note">Stockpile free-water contribution: {fmt(moisture.freeWater)} kg. Design mixing water: {fmt(moisture.designWater)} kg. A negative free-water contribution means the aggregates are below SSD, so the calculated water addition includes their absorption deficit.</div>}
       </> : <div className="warning">Check the moisture inputs and batch volume. The corrected added-water quantity is negative or an input is outside the supported range.</div>}

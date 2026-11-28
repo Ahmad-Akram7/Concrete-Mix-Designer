@@ -4,7 +4,7 @@ import { calculateMoistureCorrection } from "./siteCalculations.js";
 const STORAGE_KEY = "concrete-mix-designer-qc-v1";
 const emptyRecord = () => ({
   batchId: "",
-  testDate: new Date().toISOString().slice(0, 10),
+  testDate: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
   slump: "",
   temperature: "",
   density: "",
@@ -73,6 +73,7 @@ export default function SiteTools({ results }) {
         coarseWet: correction.coarseWetMass,
         cement: results.cementContent * correction.batchVolume,
         addedWater: correction.waterToAdd,
+        excessFreeWater: correction.excessFreeWater,
         freeWater: correction.totalFreeWater,
         designWater: correction.designWater,
       };
@@ -104,7 +105,7 @@ export default function SiteTools({ results }) {
     link.href = url;
     link.download = "concrete-qc-records.csv";
     link.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return <section className="site-tools">
@@ -127,7 +128,7 @@ export default function SiteTools({ results }) {
           <div className="site-result"><span>Cement</span><strong>{fmt(moisture.cement)} kg</strong></div>
           <div className="site-result"><span>Water to add</span><strong>{fmt(moisture.addedWater)} kg</strong></div>
         </div>
-        <div className="site-note">Stockpile free-water contribution: {fmt(moisture.freeWater)} kg. Design mixing water: {fmt(moisture.designWater)} kg. Negative free water means the aggregates are below SSD and additional water is required.</div>
+        {moisture.excessFreeWater > 0 ? <div className="warning">The aggregates contribute {fmt(moisture.excessFreeWater)} kg more free water than the design mixing-water allowance. The calculated water addition is zero. Do not batch from this result until the stockpiles are conditioned or the mix is reviewed.</div> : <div className="site-note">Stockpile free-water contribution: {fmt(moisture.freeWater)} kg. Design mixing water: {fmt(moisture.designWater)} kg. A negative free-water contribution means the aggregates are below SSD, so the calculated water addition includes their absorption deficit.</div>}
       </> : <div className="warning">Check the moisture inputs and batch volume. The corrected added-water quantity is negative or an input is outside the supported range.</div>}
       <div className="site-note">Assumption: mix proportions are SSD aggregate masses; moisture and absorption are percentages of oven-dry mass. Use current laboratory or site test results, not the example defaults, before batching.</div>
     </section>

@@ -319,7 +319,8 @@ export default function ConcreteMixDesigner() {
                   <div className="volume-total"><strong>{fmt(totalVolume,0)}</strong><span>litres total</span></div>
                 </div>
               </section>
-            </> : <div className="warning">The current inputs produce an invalid absolute-volume balance. Check the material properties, aggregate size and air content before using this estimate.</div>}
+            </> : <div className="warning">The inputs are outside the available lookup range or produce an invalid absolute-volume balance. Check the strength, aggregate size, sand fineness modulus and material properties.</div>}
+            {results && !invalidMix ? <SiteTools results={results} /> : null}
             <div className="footnote">
               <span>Preliminary educational estimate only. Not a code-compliant design or production approval.</span>
               <span>Educational tool · Not a substitute for an approved mix design</span>

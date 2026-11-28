@@ -1,7 +1,7 @@
 {
   "name": "concrete-mix-designer",
-  "version": "1.0.0",
-  "description": "ACI 211.1 Concrete Mix Design Calculator - Absolute Volume Method",
+  "version": "1.1.0",
+  "description": "Preliminary concrete proportioning, site batching corrections, and concrete QC records",
   "type": "module",
   "main": "src/index.jsx",
   "scripts": {
@@ -25,19 +25,20 @@
   "keywords": [
     "concrete",
     "mix-design",
-    "ACI 211.1",
+    "batching",
+    "quality-control",
+    "ACI",
     "construction",
-    "civil-engineering",
-    "absolute-volume-method"
+    "civil-engineering"
   ],
-  "author": "Your Name",
+  "author": "Ahmad Akram",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/concrete-mix-designer"
+    "url": "https://github.com/Ahmad-Akram7/Concrete-Mix-Designer"
   },
-  "homepage": "https://github.com/yourusername/concrete-mix-designer#readme",
+  "homepage": "https://github.com/Ahmad-Akram7/Concrete-Mix-Designer#readme",
   "bugs": {
-    "url": "https://github.com/yourusername/concrete-mix-designer/issues"
+    "url": "https://github.com/Ahmad-Akram7/Concrete-Mix-Designer/issues"
   }
 }

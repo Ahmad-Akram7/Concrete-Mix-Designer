@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint src --ext .js,.jsx",
     "format": "prettier --write src",
-    "test": "node --test src/*.test.js"
+    "test": "node --test"
   },
   "dependencies": {
     "react": "^18.2.0",

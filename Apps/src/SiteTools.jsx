@@ -31,18 +31,17 @@ export default function SiteTools({ results }) {
   const [coarseMoisture, setCoarseMoisture] = useState("1");
   const [coarseAbsorption, setCoarseAbsorption] = useState("0.5");
   const [maxWcm, setMaxWcm] = useState("");
-  const [records, setRecords] = useState([]);
-  const [qc, setQc] = useState(emptyRecord);
   const [storageWarning, setStorageWarning] = useState("");
-
-  useEffect(() => {
+  const [records, setRecords] = useState(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) setRecords(JSON.parse(saved));
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
-      setStorageWarning("Local storage is unavailable. QC records will remain only until this page is closed.");
+      return [];
     }
-  }, []);
+  });
+  const [qc, setQc] = useState(emptyRecord);
 
   useEffect(() => {
     try {
@@ -59,8 +58,10 @@ export default function SiteTools({ results }) {
     const cm = Number(coarseMoisture) / 100;
     const ca = Number(coarseAbsorption) / 100;
     const volume = Number(batchVolume);
-    const valid = [fm, fa, cm, ca, volume].every(Number.isFinite) &&
-      [fm, fa, cm, ca].every((v) => v >= 0 && v <= 0.15) &&
+    const raw = [fineMoisture, fineAbsorption, coarseMoisture, coarseAbsorption, batchVolume];
+    const valid = raw.every((value) => String(value).trim() !== "") &&
+      [fm, fa, cm, ca, volume].every(Number.isFinite) &&
+      [fm, fa, cm, ca].every((v) => v >= 0 && v <= 0.3) &&
       volume > 0 && volume <= 1000;
     if (!valid) return { valid: false };
 
@@ -116,7 +117,7 @@ export default function SiteTools({ results }) {
       </div>
       <div className="site-grid">
         <NumberField label="Batch volume" unit="m³" value={batchVolume} onChange={setBatchVolume} min={0.01} max={1000} step={0.1} />
-        <NumberField label="Fine aggregate moisture" unit="%" value={fineMoisture} onChange={setFineMoisture} max={15} />
+        <NumberField label="Fine aggregate moisture" unit="%" value={fineMoisture} onChange={setFineMoisture} max={30} />
         <NumberField label="Fine aggregate absorption" unit="%" value={fineAbsorption} onChange={setFineAbsorption} max={15} />
         <NumberField label="Coarse aggregate moisture" unit="%" value={coarseMoisture} onChange={setCoarseMoisture} max={15} />
         <NumberField label="Coarse aggregate absorption" unit="%" value={coarseAbsorption} onChange={setCoarseAbsorption} max={15} />

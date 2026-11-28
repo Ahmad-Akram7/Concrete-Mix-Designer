@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SiteTools from "./SiteTools.jsx";
 
 // ACI 211.1 lookup values used by this educational calculator.
 const WATER_TABLE = {
@@ -41,6 +42,9 @@ function interp2D(rows, cols, data, row, col) {
 }
 
 function computeMix(p) {
+  if (p.targetStrength < 25 || p.targetStrength > 45) throw new Error("Strength lookup is limited to 25–45 MPa.");
+  if (![10, 20, 40].includes(p.maxAggSize)) throw new Error("Aggregate size must be 10, 20, or 40 mm.");
+  if (p.fmSand < 2.4 || p.fmSand > 2.8) throw new Error("Fineness modulus lookup is limited to 2.4–2.8.");
   const slumpMid = p.slump <= 50 ? 37.5 : 87.5;
   const water = interp2D(WATER_TABLE.rows, WATER_TABLE.cols, WATER_TABLE.data, slumpMid, p.maxAggSize);
   const wc = interp1D(WC_TABLE.strengths, WC_TABLE.ratios, p.targetStrength);
@@ -209,10 +213,21 @@ export default function ConcreteMixDesigner() {
         .volume-total{text-align:center;border-left:1px solid #e5e7df;padding-left:18px}.volume-total strong{display:block;font:25px 'DM Mono',monospace;letter-spacing:-.06em;color:#30392f}
         .volume-total span{font-size:9px;color:#858b80}
         .warning{padding:12px 14px;background:#f6eee3;border:1px solid #ead8bd;border-radius:7px;color:#765b36;font-size:11px;line-height:1.6}
+        .site-tools{display:grid;gap:16px;margin-top:18px}
+        .site-panel{padding:20px}
+        .site-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+        .site-field{display:block;min-width:0}.site-field>span{display:flex;justify-content:space-between;gap:5px;min-height:28px;font-size:10px;line-height:1.4;color:#60675e;font-weight:600}
+        .site-field small{font:9px 'DM Mono',monospace;color:#969b91}.site-field input,.qc-form input,.qc-form textarea{width:100%;height:38px;border:1px solid #d9dcd3;border-radius:6px;background:#fff;padding:0 10px;color:#252b25;font:12px 'DM Mono',monospace;outline:none;min-width:0}
+        .site-field input:focus,.qc-form input:focus,.qc-form textarea:focus{border-color:#718571;box-shadow:0 0 0 3px #7185711a}
+        .site-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}.site-result{padding:12px;background:#f0f2ec;border-radius:7px;min-width:0}
+        .site-result span{display:block;font-size:9px;color:#778074}.site-result strong{display:block;font:16px 'DM Mono',monospace;color:#30392f;margin-top:6px}.site-note{margin-top:14px;padding:11px 13px;background:#f0f2ec;border-radius:6px;color:#687264;font-size:10px;line-height:1.6}
+        .site-ok{margin-top:14px;padding:12px 14px;background:#edf2e9;border:1px solid #d8e1d2;border-radius:7px;color:#536b4e;font-size:11px;line-height:1.6}
+        .site-button{border:1px solid #cfd5ca;background:#f8f8f4;color:#394438;border-radius:6px;padding:9px 12px;font-size:10px;font-weight:700;cursor:pointer}.site-button:disabled{opacity:.45;cursor:not-allowed}
+        .qc-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.qc-form label{display:block;font-size:10px;color:#60675e;font-weight:600}.qc-form input{display:block;margin-top:6px}.qc-form textarea{display:block;height:70px;padding:10px;margin-top:6px;resize:vertical;font-family:Manrope,sans-serif}.qc-wide{grid-column:span 2}.qc-table-wrap{overflow-x:auto;margin-top:16px}.qc-table{min-width:650px}.qc-delete{border:0;background:transparent;color:#8b5c4d;cursor:pointer;font-size:10px}
         .footnote{padding:16px 2px 0;color:#92968d;font-size:9px;line-height:1.6;display:flex;justify-content:space-between;gap:16px}
         .footnote a{color:#6e7d6b;text-decoration:none}
-        @media(max-width:900px){.workspace{grid-template-columns:1fr}.input-body{padding-bottom:18px}.field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:600px){.topbar{height:60px}.top-meta{display:none}.page{padding-top:25px}.intro{display:block}.method-tag{display:inline-block;margin-top:15px}.scenario-grid{grid-template-columns:1fr;gap:7px}.scenario{min-height:62px}.field-grid{grid-template-columns:1fr 1fr}.result-panel{padding:15px}.metric-value{font-size:18px}.volume-wrap{grid-template-columns:1fr}.volume-total{border-left:0;border-top:1px solid #e5e7df;padding:13px 0 0}.footnote{display:block}.footnote span{display:block;margin-top:5px}}
+        @media(max-width:900px){.site-grid,.site-results,.qc-form{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.input-body{padding-bottom:18px}.field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:600px){.site-panel{padding:15px}.site-grid,.site-results,.qc-form{grid-template-columns:1fr 1fr}.qc-wide{grid-column:span 2}.topbar{height:60px}.top-meta{display:none}.page{padding-top:25px}.intro{display:block}.method-tag{display:inline-block;margin-top:15px}.scenario-grid{grid-template-columns:1fr;gap:7px}.scenario{min-height:62px}.field-grid{grid-template-columns:1fr 1fr}.result-panel{padding:15px}.metric-value{font-size:18px}.volume-wrap{grid-template-columns:1fr}.volume-total{border-left:0;border-top:1px solid #e5e7df;padding:13px 0 0}.footnote{display:block}.footnote span{display:block;margin-top:5px}}
       `}</style>
 
       <header className="topbar">
@@ -220,7 +235,7 @@ export default function ConcreteMixDesigner() {
           <div className="brand-mark">CM</div>
           <div><div className="brand-name">Concrete Mix Designer</div><div className="brand-sub">Engineering calculation workspace</div></div>
         </div>
-        <div className="top-meta">ACI 211.1 / Absolute volume method</div>
+        <div className="top-meta">Preliminary proportioning / Absolute volume</div>
       </header>
 
       <div className="page">
@@ -228,9 +243,9 @@ export default function ConcreteMixDesigner() {
           <div>
             <div className="eyebrow">Concrete proportioning / 01</div>
             <h1>Design a concrete mix<br/>from material properties</h1>
-            <p className="intro-copy">Estimate constituent quantities for one cubic metre of concrete using the ACI 211.1 absolute volume approach. Adjust the design inputs and review the proportions as they update.</p>
+            <p className="intro-copy">Explore preliminary constituent quantities using a simplified absolute-volume estimate. Use the site tools to correct aggregate moisture, scale a batch and record trial-batch results. This is not a complete ACI mix-design procedure.</p>
           </div>
-          <div className="method-tag">CALCULATION BASIS&nbsp; / &nbsp;1.00 m³</div>
+          <div className="method-tag">PRELIMINARY ESTIMATE&nbsp; / &nbsp;1.00 m³</div>
         </section>
 
         <section className="scenario-grid" aria-label="Design presets">
@@ -261,10 +276,8 @@ export default function ConcreteMixDesigner() {
                 {MATERIALS.map((field) => <Field key={field.key} {...field} value={params[field.key]} onChange={set(field.key)} />)}
               </div>}
               <div className="reference-note">
-                <strong>Lookup tables referenced</strong>
-                ACI 211.1 Table 6.3.3 — mixing water<br/>
-                Table 6.3.4(a) — water-cement ratio<br/>
-                Table 6.3.6 — coarse aggregate volume
+                <strong>Calculation limitations</strong>
+                Simplified illustrative lookup values, not a complete ACI PRC-211.1-22 implementation. Input ranges are deliberately restricted to the available dataset. Confirm every proportion with current material tests and trial batches.
               </div>
             </div>
           </section>
@@ -308,7 +321,7 @@ export default function ConcreteMixDesigner() {
               </section>
             </> : <div className="warning">The current inputs produce an invalid absolute-volume balance. Check the material properties, aggregate size and air content before using this estimate.</div>}
             <div className="footnote">
-              <span>Based on simplified ACI 211.1 lookup values. Verify all proportions with laboratory trial batches and project specifications.</span>
+              <span>Preliminary educational estimate only. Not a code-compliant design or production approval.</span>
               <span>Educational tool · Not a substitute for an approved mix design</span>
             </div>
           </section>

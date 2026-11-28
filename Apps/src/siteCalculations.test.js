@@ -45,9 +45,9 @@ test("rejects invalid or physically impossible inputs", () => {
   }), RangeError);
 
   assert.throws(() => calculateMoistureCorrection({
-    fineSSDMass: 767, coarseSSDMass: 1024, designWater: 1,
-    batchVolume: 1, fineMoisture: 30, fineAbsorption: 0,
-    coarseMoisture: 30, coarseAbsorption: 0,
+    fineSSDMass: 767, coarseSSDMass: 1024, designWater: 205,
+    batchVolume: 1, fineMoisture: 31, fineAbsorption: 0,
+    coarseMoisture: 1, coarseAbsorption: 0.5,
   }), RangeError);
 });
 

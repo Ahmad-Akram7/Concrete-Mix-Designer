@@ -42,9 +42,12 @@ function interp2D(rows, cols, data, row, col) {
 }
 
 function computeMix(p) {
+  if (!Number.isFinite(p.slump) || !((p.slump >= 25 && p.slump <= 50) || (p.slump >= 75 && p.slump <= 100))) throw new Error("Available slump categories are 25–50 mm and 75–100 mm.");
   if (p.targetStrength < 25 || p.targetStrength > 45) throw new Error("Strength lookup is limited to 25–45 MPa.");
   if (![10, 20, 40].includes(p.maxAggSize)) throw new Error("Aggregate size must be 10, 20, or 40 mm.");
   if (p.fmSand < 2.4 || p.fmSand > 2.8) throw new Error("Fineness modulus lookup is limited to 2.4–2.8.");
+  if (![p.sgCement, p.sgFineAgg, p.sgCoarseAgg, p.unitWeightCA].every((value) => Number.isFinite(value) && value > 0)) throw new Error("Material properties must be positive finite numbers.");
+  if (!Number.isFinite(p.airPercent) || p.airPercent < 0 || p.airPercent >= 100) throw new Error("Air content must be between 0 and 100 percent.");
   const slumpMid = p.slump <= 50 ? 37.5 : 87.5;
   const water = interp2D(WATER_TABLE.rows, WATER_TABLE.cols, WATER_TABLE.data, slumpMid, p.maxAggSize);
   const wc = interp1D(WC_TABLE.strengths, WC_TABLE.ratios, p.targetStrength);
@@ -263,8 +266,8 @@ export default function ConcreteMixDesigner() {
             <div className="input-body">
               <SectionTitle number="01">Design requirements</SectionTitle>
               <div className="field-grid">
-                <Field label="Target strength" unit="MPa" value={params.targetStrength} min={15} max={60} step={1} onChange={set("targetStrength")} />
-                <Field label="Slump" unit="mm" value={params.slump} min={20} max={120} step={5} onChange={set("slump")} />
+                <Field label="Lookup strength" unit="MPa" value={params.targetStrength} min={15} max={60} step={1} onChange={set("targetStrength")} />
+                <Field label="Slump" unit="mm" value={params.slump} min={25} max={100} step={5} onChange={set("slump")} />
                 <Field label="Max aggregate size" unit="mm" value={params.maxAggSize} min={10} max={40} step={10} onChange={set("maxAggSize")} />
                 <Field label="Sand fineness modulus" unit="FM" value={params.fmSand} min={2.2} max={3.2} step={0.05} onChange={set("fmSand")} />
               </div>
